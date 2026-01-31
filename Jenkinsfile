@@ -8,11 +8,12 @@ pipeline {
             }
         }
 
-        stage('Build') {
-            steps {
-                sh 'mvn clean install'
-            }
-        }
+       stage('Build') {
+    steps {
+        sh 'mvn -v'
+        sh 'mvn clean install'
+    }
+    }
 
         stage('SonarQube Analysis') {
             steps {
